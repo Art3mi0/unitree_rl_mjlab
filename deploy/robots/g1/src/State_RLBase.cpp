@@ -56,8 +56,5 @@ void State_RLBase::run()
     auto action = env->action_manager->processed_actions();
     for(int i(0); i < env->robot->data.joint_ids_map.size(); i++) {
         lowcmd->msg_.motor_cmd()[env->robot->data.joint_ids_map[i]].q() = action[i];
-        //if (i > 11) {
-        	//lowcmd->msg_.motor_cmd()[env->robot->data.joint_ids_map[i]].q() = 0.0;
-        //}
     }
 }

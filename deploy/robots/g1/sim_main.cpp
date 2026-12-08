@@ -2,6 +2,7 @@
 #include "FSM/State_Passive.h"
 #include "FSM/State_FixStand.h"
 #include "FSM/State_RLBase.h"
+#include "FSM/State_Custom.h"
 #include "State_Mimic.h"
 
 std::unique_ptr<LowCmd_t> FSMState::lowcmd = nullptr;
@@ -20,6 +21,7 @@ void init_fsm_state()
     }
     FSMState::lowcmd = std::make_unique<LowCmd_t>();
     FSMState::lowstate = std::make_shared<LowState_t>();
+    State_Custom::arm_cmd = std::make_shared<unitree::robot::g1::subscription::LowCmd>("rt/arm_cmd");
     spdlog::info("Waiting for connection to robot...");
     FSMState::lowstate->wait_for_connection();
     spdlog::info("Connected to robot.");
@@ -49,8 +51,9 @@ int main(int argc, char** argv)
     fsm->start();
 
     std::cout << "Press [L2 + Up] to enter FixStand mode.\n";
-    std::cout << "And then press [R2 + A] to start controlling the robot.\n";
-    std::cout << "And then press [R1 + A/B/Y/X] to control the robot dance.\n";
+    std::cout << "And then press [R2 + A] to start controlling the robot (Full).\n";
+    std::cout << "Or press [R1 + A] to start controlling the robot (Lower).\n";
+    std::cout << "And then press [R1 + DOWN/B/Y/X] to control the robot dance.\n";
 
     while (true)
     {
